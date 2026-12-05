@@ -1,0 +1,7 @@
+# Local working plan (not committed until ready / kept ignored)
+submission/project-11-self-healing-observability/PLAN.md
+
+# Security rules (never commit secrets or keys)
+.env
+*.pem
+*.key

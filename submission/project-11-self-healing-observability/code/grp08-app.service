@@ -1,0 +1,14 @@
+[Unit]
+Description=Group 08 Self-Healing Demo Application
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/grp08-app
+ExecStart=/usr/bin/python3 /opt/grp08-app/app.py
+Restart=no
+Environment=LOG_DIR=/var/log/grp08-app
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,18 @@
+# CloudWatch Logs Insights Queries for Log Group: /grp08/app
+
+## Query 1: Root Cause of 5XX & Critical Errors
+fields @timestamp, level, method, path, status, latency_ms, message
+| filter status >= 500 or level in ["ERROR", "CRITICAL"]
+| sort @timestamp desc
+| limit 25
+
+## Query 2: Error Count Grouped by Endpoint and Root Cause Message
+filter status >= 400
+| stats count(*) as error_count by path, status, message
+| sort error_count desc
+
+## Query 3: Latency Outliers (Slow Requests > 500ms)
+fields @timestamp, method, path, status, latency_ms, message
+| filter latency_ms > 500
+| sort latency_ms desc
+| limit 20

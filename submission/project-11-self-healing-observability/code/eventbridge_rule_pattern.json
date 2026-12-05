@@ -1,0 +1,14 @@
+{
+  "source": ["aws.cloudwatch"],
+  "detail-type": ["CloudWatch Alarm State Change"],
+  "detail": {
+    "alarmName": [
+      {
+        "prefix": "grp08-alarm-"
+      }
+    ],
+    "state": {
+      "value": ["ALARM"]
+    }
+  }
+}
